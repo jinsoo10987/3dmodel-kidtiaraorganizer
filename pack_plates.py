@@ -42,12 +42,6 @@ EXPAND_3SLOTS_QUANTITIES: dict[str, int] = {
     "tiara_cradle": 3,
 }
 
-EXPAND_4SLOTS_QUANTITIES: dict[str, int] = {
-    "spine_ext_4": 1,
-    "lock_pin": 1,
-    "tiara_cradle": 4,
-}
-
 FULL_7SLOTS_QUANTITIES: dict[str, int] = {
     "spine_base": 1,
     "standoff_pad": 1,
@@ -719,7 +713,6 @@ def pack_all_plates(
         ("h2d_test_coupon_plate", TEST_COUPON_QUANTITIES),
         ("h2d_phase1_4slots_plate", PHASE1_4SLOTS_QUANTITIES),
         ("h2d_expand_3slots_plate", EXPAND_3SLOTS_QUANTITIES),
-        ("h2d_expand_4slots_plate", EXPAND_4SLOTS_QUANTITIES),
         ("h2d_full_7slots_plate", FULL_7SLOTS_QUANTITIES),
     ]
 

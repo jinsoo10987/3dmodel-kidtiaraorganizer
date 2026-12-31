@@ -26,7 +26,7 @@ from parts.spine import (
 from parts.tiara_cradle import make_tiara_cradle
 
 
-def slot_z_positions(ext_slots: int = params.EXT_SLOTS_DEFAULT) -> list[float]:
+def slot_z_positions(ext_slots: int = params.EXT_SLOTS) -> list[float]:
     """Return vanity-frame Z centers for all active slots (base + optional extension)."""
     zs = [params.SLOT_1_Z - i * params.SLOT_PITCH_Z for i in range(params.BASE_SLOTS)]
     if ext_slots > 0:
@@ -170,7 +170,7 @@ def _place_spine(wp: cq.Workplane) -> cq.Workplane:
 
 
 def make_assembly(
-    ext_slots: int = params.EXT_SLOTS_DEFAULT,
+    ext_slots: int = params.EXT_SLOTS,
     include_tiaras: bool = False,
     include_vanity: bool = False,
 ) -> dict[str, cq.Workplane]:
@@ -214,7 +214,7 @@ if __name__ == "__main__":
     import sys
     from ocp_vscode import show
 
-    ext = 4 if "8" in sys.argv[1:] else (0 if "4" in sys.argv[1:] else params.EXT_SLOTS_DEFAULT)
+    ext = 0 if "4" in sys.argv[1:] else params.EXT_SLOTS
     assy = make_assembly(ext_slots=ext, include_tiaras=True, include_vanity=True)
     objs, names, colors, alphas = [], [], [], []
     for k, wp in assy.items():

@@ -72,8 +72,7 @@ SPINE_EDGE_R = 4.0
 
 # Waterfall slot stack parameters
 BASE_SLOTS = 4                   # initial print-first module
-EXT_SLOTS_DEFAULT = 3            # 4 + 3 = 7 total (high carpet margin)
-EXT_SLOTS_MAX = 4                # 4 + 4 = 8 total
+EXT_SLOTS = 3                    # 4 + 3 = 7 total (58.6 mm clearance above 540 mm carpet)
 SLOT_PITCH_Z = 60.0              # vertical spacing between tilted cradle centers
 SLOT_TILT_DEG = 25.0             # cradle tilts forward (-Y) & downward (-Z) for crest clearance
 SLOT_1_Z = -54.0                 # center Z of top slot (centered inside mounting plate)

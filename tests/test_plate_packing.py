@@ -15,7 +15,6 @@ import params
 from export import PART_BUILDERS
 from pack_plates import (
     EXPAND_3SLOTS_QUANTITIES,
-    EXPAND_4SLOTS_QUANTITIES,
     FULL_7SLOTS_QUANTITIES,
     H2D_BED_CENTER_X,
     MULTIPLATE_GRID_COLS,
@@ -80,7 +79,6 @@ class TestPlatePacking(unittest.TestCase):
             groups = [
                 ("h2d_phase1_4slots_plate", PHASE1_4SLOTS_QUANTITIES),
                 ("h2d_expand_3slots_plate", EXPAND_3SLOTS_QUANTITIES),
-                ("h2d_expand_4slots_plate", EXPAND_4SLOTS_QUANTITIES),
                 ("h2d_full_7slots_plate", FULL_7SLOTS_QUANTITIES),
             ]
             for prefix, expected_qty in groups:

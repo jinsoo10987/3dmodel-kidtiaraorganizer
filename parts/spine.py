@@ -215,7 +215,7 @@ def make_spine_base(**overrides) -> cq.Workplane:
     return spine.faces("<Z").edges().chamfer(params.BED_CHAMFER)
 
 
-def make_spine_ext(num_slots: int = params.EXT_SLOTS_DEFAULT, **overrides) -> cq.Workplane:
+def make_spine_ext(num_slots: int = params.EXT_SLOTS, **overrides) -> cq.Workplane:
     """Build the downward modular extension spine sitting 100% flat on Z=0 (0 cantilevers)."""
     spine_w = overrides.get("spine_w", params.SPINE_W)
     spine_thick = overrides.get("spine_thick", params.SPINE_THICK)

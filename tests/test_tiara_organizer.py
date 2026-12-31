@@ -50,7 +50,7 @@ class TestTiaraOrganizer(unittest.TestCase):
         self.assertLess(front_edge.zmin, rear_edge.zmin)
 
     def test_cradle_to_cradle_and_vanity_clearances_7_slot(self) -> None:
-        assy = make_assembly(ext_slots=params.EXT_SLOTS_DEFAULT, include_vanity=False)
+        assy = make_assembly(ext_slots=params.EXT_SLOTS, include_vanity=False)
         vanity = make_vanity_reference()
 
         # Check adjacent cradles do not collide
@@ -73,8 +73,8 @@ class TestTiaraOrganizer(unittest.TestCase):
         self.assertGreater(carpet_gap, 30.0, f"7-slot carpet gap too small: {carpet_gap:.1f} mm")
 
     def test_tiara_crests_do_not_collide_with_upper_cradles(self) -> None:
-        assy = make_assembly(ext_slots=params.EXT_SLOTS_DEFAULT, include_vanity=False)
-        zs = slot_z_positions(params.EXT_SLOTS_DEFAULT)
+        assy = make_assembly(ext_slots=params.EXT_SLOTS, include_vanity=False)
+        zs = slot_z_positions(params.EXT_SLOTS)
         # Slots 2..7 hold standard tiaras (80 mm crest); check each clears the cradle directly above it
         for idx in range(1, len(zs)):
             tiara = make_tiara_envelope(zs[idx], crest_h=params.TIARA_STD_CREST_H)
@@ -83,7 +83,7 @@ class TestTiaraOrganizer(unittest.TestCase):
             self.assertLess(vol, 1e-3, f"Tiara in slot {idx+1} hits cradle_{idx} (vol={vol:.2f})")
 
     def test_coupler_joint_clearance_between_base_and_ext(self) -> None:
-        assy = make_assembly(ext_slots=params.EXT_SLOTS_DEFAULT, include_vanity=False)
+        assy = make_assembly(ext_slots=params.EXT_SLOTS, include_vanity=False)
         vol_spines = _intersection_volume(assy["spine_base"], assy["spine_ext"])
         self.assertLess(vol_spines, 1e-3, f"spine_base and spine_ext interfere (vol={vol_spines:.2f})")
         vol_pin_base = _intersection_volume(assy["lock_pin"], assy["spine_base"])

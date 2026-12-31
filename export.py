@@ -22,8 +22,7 @@ MESH_ANGULAR_TOLERANCE = 0.1
 
 PART_BUILDERS: dict[str, Callable[[], cq.Workplane]] = {
     "spine_base": make_spine_base,
-    "spine_ext_3": lambda: make_spine_ext(num_slots=params.EXT_SLOTS_DEFAULT),
-    "spine_ext_4": lambda: make_spine_ext(num_slots=params.EXT_SLOTS_MAX),
+    "spine_ext_3": lambda: make_spine_ext(num_slots=params.EXT_SLOTS),
     "tiara_cradle": make_tiara_cradle,
     "lock_pin": make_lock_pin,
     "standoff_pad": make_standoff_pad,
