@@ -31,8 +31,8 @@ def slot_z_positions(ext_slots: int = params.EXT_SLOTS) -> list[float]:
     zs = [params.SLOT_1_Z - i * params.SLOT_PITCH_Z for i in range(params.BASE_SLOTS)]
     if ext_slots > 0:
         last_base_z = zs[-1]
-        joint_seam_z = last_base_z - 34.0 - params.COUPLER_H
-        first_ext_z = joint_seam_z - 30.0
+        joint_seam_z = last_base_z - params.COUPLER_TOP_MARGIN - params.COUPLER_H
+        first_ext_z = joint_seam_z - params.COUPLER_BOT_MARGIN
         for j in range(ext_slots):
             zs.append(first_ext_z - j * params.SLOT_PITCH_Z)
     return zs
@@ -185,7 +185,7 @@ def make_assembly(
     if ext_slots > 0:
         parts["spine_ext"] = _place_spine(make_spine_ext(num_slots=ext_slots))
         last_base_y = -params.SLOT_1_Z + (params.BASE_SLOTS - 1) * params.SLOT_PITCH_Z
-        joint_seam_y = last_base_y + 34.0 + params.COUPLER_H
+        joint_seam_y = last_base_y + params.COUPLER_TOP_MARGIN + params.COUPLER_H
         pin_y = joint_seam_y - 0.5 * params.COUPLER_H
         pin_z = 0.5 * params.SPINE_THICK - params.COUPLER_PIN_W
         # Place pentagon pin inside the X_p bore (shaft pointing frontward -X_p from rear +X_p)

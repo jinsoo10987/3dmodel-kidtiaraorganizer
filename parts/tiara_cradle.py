@@ -51,7 +51,7 @@ def make_tiara_cradle(**overrides) -> cq.Workplane:
         .close()
         .extrude(plate_thick)
     )
-    outer_plate = outer_plate.edges("|Z").fillet(4.0)
+    outer_plate = outer_plate.edges("|Z").fillet(params.CHILD_EDGE_FILLET)
 
     # 2. Mounting bridge neck joining spine face (Y=0) to horseshoe rim
     neck_y_end = cy - r_in + 4.0

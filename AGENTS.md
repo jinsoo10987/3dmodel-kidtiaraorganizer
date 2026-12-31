@@ -90,7 +90,7 @@ out/                   # Generated `step/`, `stl/`, `3mf/`, and `plates/` files 
 ```
 
 ### Coding Rules
-- **Units & provenance:** Millimetres (`IN = 25.4`). Never hardcode magic dimensions in `parts/` — read from `params.py` or a named override. Tag any estimated values in `params.py` with `# UNVERIFIED` and replace with `# measured YYYY-MM-DD` once physically calipered.
+- **Units & provenance:** Millimetres (`mm`). Never hardcode magic dimensions in `parts/` — read from `params.py` or a named override. Tag any estimated values in `params.py` with `# UNVERIFIED` and replace with `# measured YYYY-MM-DD` once physically calipered.
 - **No import side effects:** Keep `show(...)` calls under `if __name__ == "__main__":`.
 - **Rigid assembly transforms only:** Keep `assembly.py` placement transforms as pure rigid rotations (`det = +1`) + translations.
 - **B-rep & bed-fit verification:** Every exported solid must be a single valid B-rep (`wp.val().isValid() and len(wp.solids().vals()) == 1`) sitting on `Z = 0` and fitting inside the Bambu Lab H2D envelope (`300 × 320 × 320 mm` conservative / `325 × 320 × 325 mm` single-nozzle).
@@ -99,13 +99,11 @@ out/                   # Generated `step/`, `stl/`, `3mf/`, and `plates/` files 
 
 ## 5. Verification & Export Workflow
 
-Once `params.py`, `parts/`, `assembly.py`, `export.py`, and `tests/` are scaffolded:
-
 ```bash
-# 1. Automated B-rep, H2D bed-fit & clearance tests
+# 1. Automated B-rep, H2D bed-fit, floating-region, clearance & plate-packing tests
 .venv/bin/python -m unittest discover -s tests -v
 
-# 2. Validate and export STEP / STL / 3MF deliverables into out/
+# 2. Validate and export STEP / STL / 3MF parts and H2D plates into out/
 .venv/bin/python export.py
 
 # 3. Live preview in Antigravity OCP CAD Viewer

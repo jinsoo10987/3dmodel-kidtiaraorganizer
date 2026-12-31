@@ -58,7 +58,7 @@ Parametric **CadQuery** 3D-printable tiara organizer designed for the **left sid
 # 1. Automated B-rep, H2D bed-fit & collision tests
 .venv/bin/python -m unittest discover -s tests -v
 
-# 2. Validate and export STEP / STL / 3MF files into out/
+# 2. Validate and export STEP / STL / 3MF files and H2D plates into out/
 .venv/bin/python export.py
 
 # 3. Live 3D assembly preview in Antigravity OCP CAD Viewer (7 slots default, or pass `4`)

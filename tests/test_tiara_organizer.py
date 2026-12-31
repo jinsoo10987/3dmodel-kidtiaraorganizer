@@ -53,14 +53,19 @@ class TestTiaraOrganizer(unittest.TestCase):
         assy = make_assembly(ext_slots=params.EXT_SLOTS, include_vanity=False)
         vanity = make_vanity_reference()
 
+        # Verify cradle horseshoe geometry spans all measured tiara sizes (124-140 mm OD, 85+ mm tips)
+        self.assertGreater(2.0 * params.CRADLE_OUTER_R, params.TIARA_MAX_OUTER_W)
+        self.assertLess(2.0 * params.CRADLE_REAR_INNER_HALF, params.TIARA_TIP_OPENING_MIN)
+
         # Check adjacent cradles do not collide
-        cradles = [assy[f"cradle_{i}"] for i in range(1, 8)]
+        total_slots = params.BASE_SLOTS + params.EXT_SLOTS
+        cradles = [assy[f"cradle_{i}"] for i in range(1, total_slots + 1)]
         for i in range(len(cradles) - 1):
             vol = _intersection_volume(cradles[i], cradles[i + 1])
             self.assertLess(vol, 1e-3, f"cradle_{i+1} collides with cradle_{i+2}")
 
         # Check no printed part collides with vanity legs, upper box, lower rail, rear wall, or carpet
-        printed = [v for k, v in assy.items()]
+        printed = list(assy.values())
         obstacles = ["vanity_upper_box", "vanity_lower_rail", "vanity_front_leg", "vanity_rear_leg", "carpet", "rear_wall"]
         for p_name, p_wp in assy.items():
             for o_name in obstacles:
@@ -93,7 +98,6 @@ class TestTiaraOrganizer(unittest.TestCase):
 
     def test_no_floating_regions_or_steep_overhangs(self) -> None:
         """Every printable part must rest solidly on Z=0 with zero >48-deg overhangs above the bed."""
-        max_down_nz = -math.cos(math.radians(48.0))  # -0.669; 45-deg is -0.707, horizontal is -1.0
         for name, builder in PART_BUILDERS.items():
             with self.subTest(part=name):
                 solid = builder().val()

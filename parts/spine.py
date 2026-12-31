@@ -145,7 +145,7 @@ def make_spine_base(**overrides) -> cq.Workplane:
 
     last_slot_y = slot_1_y + (num_slots - 1) * pitch_z
     spine_top_y = plate_top_y
-    spine_bot_y = last_slot_y + 34.0 + coupler_h  # 34 mm slot buffer + full 26 mm coupler
+    spine_bot_y = last_slot_y + params.COUPLER_TOP_MARGIN + coupler_h
     spine_len = spine_bot_y - spine_top_y
     spine_mid_y = 0.5 * (spine_top_y + spine_bot_y)
 
@@ -176,7 +176,7 @@ def make_spine_base(**overrides) -> cq.Workplane:
             engage_len=params.CRADLE_DOVETAIL_LEN,
         )
 
-    # 4. Bottom full-thickness X-Y puzzle-dovetail socket + 45-deg teardrop lock-pin bore
+    # 4. Bottom full-thickness X-Y puzzle-dovetail socket + 45-deg pentagon lock-pin bore
     socket = _puzzle_dovetail_prism(
         y_bottom=spine_bot_y,
         coupler_h=coupler_h,
@@ -232,8 +232,8 @@ def make_spine_ext(num_slots: int = params.EXT_SLOTS, **overrides) -> cq.Workpla
     pin_w = overrides.get("pin_w", params.COUPLER_PIN_W)
 
     last_base_y = slot_1_y + (base_slots - 1) * pitch_z
-    joint_seam_y = last_base_y + 34.0 + coupler_h
-    first_ext_y = joint_seam_y + 30.0  # Slot 5 sits cleanly below coupler seam
+    joint_seam_y = last_base_y + params.COUPLER_TOP_MARGIN + coupler_h
+    first_ext_y = joint_seam_y + params.COUPLER_BOT_MARGIN  # Slot 5 sits cleanly below coupler seam
     last_ext_y = first_ext_y + (num_slots - 1) * pitch_z
 
     ext_top_y = joint_seam_y + clr

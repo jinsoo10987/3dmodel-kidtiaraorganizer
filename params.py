@@ -54,8 +54,7 @@ TIARA_BAND_HEIGHT_MAX = 12.0     # measured 2026-12-30 (4-7 mm wire, 8-12 mm mol
 DOVETAIL_CLEARANCE = 0.25        # per mating face (0.20-0.30 mm target)
 SLIP_CLEARANCE = 0.40            # loose slip / pin fit
 BED_CHAMFER = 0.8                # 45 deg bottom chamfer against elephant's foot
-CHILD_EDGE_FILLET = 2.0          # exposed corner/edge rounding
-MIN_WALL = 3.2                   # structural rib / wall thickness (>= 2.8-3.2 mm)
+CHILD_EDGE_FILLET = 4.0          # exposed corner/arm-tip rounding (spine & cradle)
 
 # ---------------------------------------------------------------------------
 # Spine & 3M Double-Sided Tape Mounting Plate
@@ -80,11 +79,12 @@ SLOT_1_Z = -54.0                 # center Z of top slot (centered inside mountin
 # Spine <-> Cradle half-dovetail interface (0-deg bottom ledge + 45-deg upper flank)
 CRADLE_DOVETAIL_W = 14.0         # groove opening width at spine front face (19 mm bottom)
 CRADLE_DOVETAIL_DEPTH = 5.0      # pocket depth into spine (leaves 10.0 mm solid back wall)
-CRADLE_DOVETAIL_ANGLE = 45.0
 CRADLE_DOVETAIL_LEN = 36.0       # engagement length along tilted axis
 
 # Base <-> Extension Modular Coupler (full-thickness X-Y puzzle dovetail + pentagon pin)
 COUPLER_H = 20.0                 # vertical engagement height of X-Y puzzle dovetail
+COUPLER_TOP_MARGIN = 34.0        # solid margin from Slot 4 center down to coupler socket top
+COUPLER_BOT_MARGIN = 30.0        # solid margin from coupler seam down to Slot 5 center
 COUPLER_NECK_W = 16.0            # neck width at bottom seam (flares 30 deg -> 39 mm head)
 COUPLER_PIN_W = 6.0              # 45-deg pentagon locking pin width (mm)
 COUPLER_PIN_LEN = 53.0           # spans full 54 mm spine width through coupler neck
@@ -112,5 +112,5 @@ CRADLE_REAR_INNER_HALF = 39.0    # inner half-width at rear tips (78 mm ID, catc
 CRADLE_PLATE_THICK = 4.8         # flat bed-printed cradle floor thickness
 CRADLE_LIP_H = 9.0               # smooth front retention lip height (above plate top)
 CRADLE_LIP_THICK = 3.8           # front retention lip radial thickness
-CRADLE_LIP_ARC_DEG = 130.0       # spans front +/-65 deg around +X crest arc
+CRADLE_LIP_ARC_DEG = 130.0       # spans front +/-65 deg around -X crest arc
 CRADLE_NECK_W = 38.0             # bridge width from spine tongue into outer horseshoe rim
