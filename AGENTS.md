@@ -52,18 +52,18 @@ All geometry is generated **from code in `params.py` and `parts/`**. Never hand-
   - **Band profile:** Thin metal/plastic bands (`~2–4 mm` thick × `~4–7 mm` tall); molded Elsa band (`~4–6 mm` thick × `~8–12 mm` tall); pink feather trim (`~25–30 mm` front flare)
 - **Functional Guidelines:**
   - Support the tiara evenly along its curved band/arms (or inner arch) rather than hanging by fragile decorative peaks.
-  - Include a subtle front retention lip or slight upward tilt (`~5–10°`) so tiaras do not vibrate or slide off when the front drawer opens/closes, while keeping one-handed front removal effortless.
+  - Include a `25°` forward-downward waterfall tilt paired with a `9.0 mm` rounded front retention lip so tiaras stay seated when the front drawer opens/closes, tall crests lean forward clear of the cradle above, and one-handed front removal stays effortless.
   - Leave enough vertical/horizontal spacing between slots (if multi-tiara) so tall front crests do not collide or snag gems.
 
 ### Design-for-FDM & PLA Rules
-- **Print orientation:** Z-up, sitting flat on `Z = 0` (`bb.zmin == 0.0 ± 1e-3`) with `≤ 45°` overhangs (use 45° teardrops on horizontal holes and 45° chamfers instead of bottom fillets to prevent elephant's-foot interference).
-- **Modular / split-part architecture:** Use an interlocking **modular mounting rail/spine** (`4` slots per `≤ 300 mm` H2D-printable segment, joined via 45° dovetail/keyed end connector + optional retention pin/screw) and **slide-on tiara cradles** so each piece prints flat without supports, tolerances can be tuned independently, and the user can print **4 slots first** and later expand to **8+ slots** without removing the mounted base rail.
-- **PLA strength & creep:** Avoid thin cantilevered snap tabs under sustained load. Use `≥ 2.8–3.2 mm` wall/rib thickness on load-bearing brackets and generous fillets at inside corners.
+- **Print orientation:** Z-up, sitting continuously flat on `Z = 0` (`bb.zmin == 0.0 ± 1e-3`, zero floating regions/cantilevers) with `≤ 45°` overhangs (use `45°` self-supporting pentagon/teardrop horizontal holes, `45°` conical blind-pocket roofs, and `0.8 mm × 45°` bed chamfers instead of bottom fillets).
+- **Modular / split-part architecture:** Use a full-thickness (`15 mm`) **modular mounting spine** (`4` slots on `spine_base` ≤ `300 mm`, extended downward via `spine_ext_3` or `spine_ext_4` using a `30°` `X-Y` puzzle-dovetail + tool-free horizontal `45°` pentagon `lock_pin`) and **slide-on half-dovetail tiara cradles** (`0°` flat bed bottom + `45°` upper flank) so every part prints flat without supports, tolerances can be tuned independently, and the user can print **4 slots first** and later expand to **7–8 slots** without removing the mounted base rail.
+- **PLA strength & creep:** Avoid thin cantilevered snap tabs under sustained load. Use `≥ 2.8–3.2 mm` wall/rib thickness on load-bearing brackets and generous fillets/gussets at inside corners.
 - **Clearances & tolerances:**
-  - Sliding / dovetail interlocking joints: `0.20–0.30 mm` clearance per mating face
+  - Sliding / dovetail interlocking joints: `0.25 mm` nominal clearance per mating face (`0.20–0.30 mm` range)
   - Loose slip / drop-in fits: `0.40 mm` clearance
-  - Include a small **test-fit coupon** (`parts/test_fit_coupon.py`) for joint + lip/cradle verification before full prints.
-- **Child-safe ergonomics:** Round all exposed corners and edges (`≥ 2–3 mm` fillets/radii). Avoid sharp points or pinch hazards.
+  - Include **test-fit coupon parts** (`parts/test_fit_coupon.py`: `coupon_block` + `coupon_tongue`) for joint verification before full prints.
+- **Child-safe ergonomics:** Round exposed corners and edges (`4–8 mm` corner radii on plates/arms, `1.2 mm` fillets on the `3.8 mm` front lip). Avoid sharp points or pinch hazards.
 
 ---
 
@@ -75,13 +75,18 @@ Target repository structure (mirroring the `3dmodel-slidercamerarail` CadQuery w
 README.md              # User-facing overview, BOM, printing & assembly guide
 AGENTS.md              # Agent rules, CAD constraints & conventions (this file)
 params.py              # Single source of truth for dimensions, tolerances & clearances (mm)
-parts/                 # One module per printable part, exposing make_<part>(**overrides) -> cq.Workplane
+parts/                 # Printable part builders exposing make_<part>(**overrides) -> cq.Workplane
   __init__.py
-  test_fit_coupon.py   # Dovetail / lip calibration coupon
+  spine.py             # `make_spine_base`, `make_spine_ext`, `make_lock_pin`, `make_standoff_pad`
+  tiara_cradle.py      # `make_tiara_cradle` open-center horseshoe cradle
+  test_fit_coupon.py   # `make_coupon_block` + `make_coupon_tongue` calibration parts
 assembly.py            # `make_assembly()`, live `ocp_vscode` preview
-export.py              # Validates & exports STEP / STL / 3MF into `out/`
-tests/                 # Automated `unittest` B-rep validity, H2D bed-fit & clearance checks
-out/                   # Generated `.step`, `.stl`, `.3mf` files (git-ignored)
+pack_plates.py         # 2D MaxRects H2D plate packer & Bambu Studio multi-plate `.3mf` writer
+export.py              # Validates & exports STEP / STL / 3MF + packed plates into `out/`
+tests/
+  test_tiara_organizer.py # B-rep, H2D bed-fit, zero-floating-region, crest & vanity clearances
+  test_plate_packing.py   # Packed .3mf XML, watertightness, Z=0 & non-overlap checks
+out/                   # Generated `step/`, `stl/`, `3mf/`, and `plates/` files (git-ignored)
 ```
 
 ### Coding Rules

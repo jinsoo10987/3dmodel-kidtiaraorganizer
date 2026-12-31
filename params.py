@@ -60,14 +60,14 @@ MIN_WALL = 3.2                   # structural rib / wall thickness (>= 2.8-3.2 m
 # ---------------------------------------------------------------------------
 # Spine & 3M Double-Sided Tape Mounting Plate
 # ---------------------------------------------------------------------------
-MOUNT_PLATE_W = 176.0            # along X_vanity (fits comfortably in 215 mm leg opening)
+MOUNT_PLATE_W = 176.0            # along Y_vanity (fits comfortably in 215 mm leg opening)
 MOUNT_PLATE_H = 72.0             # along Z_vanity (fits on 76 mm flat apron below seam)
 MOUNT_PLATE_TOP_Z = -20.0        # 2.5 mm below tabletop V-groove seam (-17.5 mm)
 MOUNT_PLATE_THICK = 7.5          # rigid backing thickness
 MOUNT_CORNER_R = 8.0             # smooth outer corner radius
 
-SPINE_W = 54.0                   # central vertical spine width (along X_vanity)
-SPINE_THICK = 15.0               # total spine Y projection (7.5 mm base + 7.5 mm boss)
+SPINE_W = 54.0                   # central vertical spine width (along Y_vanity)
+SPINE_THICK = 15.0               # total spine -X_vanity projection (7.5 mm base + 7.5 mm boss)
 SPINE_EDGE_R = 4.0
 
 # Waterfall slot stack parameters
@@ -75,20 +75,19 @@ BASE_SLOTS = 4                   # initial print-first module
 EXT_SLOTS_DEFAULT = 3            # 4 + 3 = 7 total (high carpet margin)
 EXT_SLOTS_MAX = 4                # 4 + 4 = 8 total
 SLOT_PITCH_Z = 60.0              # vertical spacing between tilted cradle centers
-SLOT_TILT_DEG = 25.0             # cradle tilts forward (+X) & downward (-Z) for crest clearance
+SLOT_TILT_DEG = 25.0             # cradle tilts forward (-Y) & downward (-Z) for crest clearance
 SLOT_1_Z = -54.0                 # center Z of top slot (centered inside mounting plate)
-EXT_JOINT_EXTRA_Z = 42.0         # extra clearance across modular coupler so Slot 5 clears bridge
 
-# Spine <-> Cradle 45-deg dovetail interface (slides along tilted slot axis)
-CRADLE_DOVETAIL_W = 14.0         # groove opening width at spine front face (24 mm bottom)
+# Spine <-> Cradle half-dovetail interface (0-deg bottom ledge + 45-deg upper flank)
+CRADLE_DOVETAIL_W = 14.0         # groove opening width at spine front face (19 mm bottom)
 CRADLE_DOVETAIL_DEPTH = 5.0      # pocket depth into spine (leaves 10.0 mm solid back wall)
 CRADLE_DOVETAIL_ANGLE = 45.0
 CRADLE_DOVETAIL_LEN = 36.0       # engagement length along tilted axis
 
-# Base <-> Extension Modular Coupler (full-thickness X-Y puzzle dovetail + teardrop pin)
+# Base <-> Extension Modular Coupler (full-thickness X-Y puzzle dovetail + pentagon pin)
 COUPLER_H = 20.0                 # vertical engagement height of X-Y puzzle dovetail
 COUPLER_NECK_W = 16.0            # neck width at bottom seam (flares 30 deg -> 39 mm head)
-COUPLER_PIN_W = 6.0              # 45-deg teardrop locking pin width (mm)
+COUPLER_PIN_W = 6.0              # 45-deg pentagon locking pin width (mm)
 COUPLER_PIN_LEN = 53.0           # spans full 54 mm spine width through coupler neck
 
 # Lower-rail Anti-Peel Standoff Pad
@@ -100,15 +99,13 @@ STANDOFF_BOSS_DEPTH = 4.5
 STANDOFF_BOSS_DX = 14.0
 
 # ---------------------------------------------------------------------------
-# Front-Accessible Tiara Cradle Geometry
+# Front-Accessible Tiara Cradle Geometry (cradle print coords: -X front, +Y out)
 # ---------------------------------------------------------------------------
-# Cradle sits on spine face (Y = SPINE_THICK = 15.0 mm) and projects to +Y.
-CRADLE_Y_START = SPINE_THICK     # inner mounting face against spine
 CRADLE_HORSESHOE_MID_R = 65.0    # 130 mm mean diameter matches 124-140 mm tiaras
 CRADLE_LEDGE_W = 28.0            # 102 mm ID .. 158 mm OD horseshoe rim
 CRADLE_OUTER_R = CRADLE_HORSESHOE_MID_R + 0.5 * CRADLE_LEDGE_W  # 79.0 mm (158 mm OD)
 CRADLE_INNER_R = CRADLE_HORSESHOE_MID_R - 0.5 * CRADLE_LEDGE_W  # 51.0 mm (102 mm ID)
-CRADLE_CENTER_X = 10.0           # front arc center X relative to dovetail center
+CRADLE_CENTER_X = 10.0           # front arc center offset (-10 mm toward front in print frame)
 CRADLE_CENTER_Y = 83.0           # horseshoe center Y relative to spine face (83 - 79 = 4 mm neck)
 CRADLE_REAR_TAIL_LEN = 50.0      # straight/tapered side arms behind arch center (to X = -40 mm)
 CRADLE_REAR_OUTER_HALF = 72.0    # outer half-width at rear tips (144 mm OD)

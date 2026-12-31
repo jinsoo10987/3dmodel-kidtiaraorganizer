@@ -36,7 +36,7 @@ Parametric **CadQuery** 3D-printable tiara organizer designed for the **left sid
 
 - **Filament:** Bambu Lab PLA Basic Pink
 - **Nozzle / Layer Height:** `0.4 mm` nozzle, `0.20 mm` layer height
-- **Walls / Infill:** `3–4` wall loops, `20%` Gyroid infill (`spine_base`, `spine_ext_*`, `tiara_cradle`)
+- **Walls / Infill:** `4` wall loops, `20%` Gyroid infill (preconfigured in the multi-plate `.3mf`)
 - **Supports:** **None** (all parts sit flat on `Z = 0` with `45°` dovetails and chamfers)
 - **Bed Fit:** All parts fit within the `300 × 320 × 320 mm` H2D dual-nozzle envelope.
 - **Ready-to-slice H2D plates (`out/plates/`):**
@@ -46,9 +46,9 @@ Parametric **CadQuery** 3D-printable tiara organizer designed for the **left sid
 
 ## Assembly & Mounting
 
-1. **Test fit (recommended):** Print `coupon_block` and `coupon_tongue` first. The tongue should slide smoothly into the `45°` dovetail pocket by hand with light friction (`0.25 mm` nominal clearance).
+1. **Test fit (recommended):** Print `coupon_block` and `coupon_tongue` first. The tongue should slide smoothly into the half-dovetail pocket by hand with light friction (`0.25 mm` nominal clearance).
 2. **Prep & mount `spine_base`:** Clean the **center** of the left vanity side apron (between the front and rear legs, just below the tabletop seam) with alcohol and let dry. Plug `standoff_pad` into the two rear alignment pockets on `spine_base`, apply 3M tape strips across the flat backplate (and optionally `standoff_pad`), and press firmly for `30 s`.
-3. **Install cradles:** Slide each `tiara_cradle` forward-and-downward from the rear (`-X`) entry of each `25°` spine slot until it seats flush against the front stop wall.
+3. **Install cradles:** Slide each `tiara_cradle` forward-and-downward from the rear (`+Y`) entry of each `25°` spine slot until it seats flush against the front stop wall.
 4. **Expand to 7 or 8 slots later:** Push `spine_ext_3` (or `spine_ext_4`) straight into the bottom `X-Y` puzzle-dovetail pocket of `spine_base` until flush, slide `lock_pin` horizontally from the rear (`+Y`) through the self-supporting bore until the finger tab seats flush, and slide on the remaining cradles.
 
 ---
