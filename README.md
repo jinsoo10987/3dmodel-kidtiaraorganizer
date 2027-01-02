@@ -4,7 +4,7 @@ Two generations of **CadQuery** 3D-printable tiara organizers designed for the *
 
 | Generation & Folder | Mounting Style | Capacity | Key Highlights |
 | --- | --- | :---: | --- |
-| **Gen 2 — [`floor_stand/`](floor_stand/README.md)** *(Current)* | Self-standing on bedroom floor beside vanity | `4 → 6 → 8` slots | Crown-heart detachable finial, low-filament twin-prong fork cradles (`~57%` less filament), `12`-lobe scalloped catch-all tray base with `Ø137 × 18.2 mm` twist-lock ballast vault tailored to an `80 × 55 mm` steel monitor arm plate, and twin wooden dowel joinery (`Ø8 × 35 mm`) |
+| **Gen 2 — [`floor_stand/`](floor_stand/README.md)** *(Current)* | Self-standing on bedroom floor beside vanity | `4 → 6 → 8` slots | Crown-heart detachable finial, low-filament twin-prong fork cradles (`~57%` less filament), `12`-lobe scalloped catch-all tray base with `Ø137 × 18.2 mm` twist-lock ballast vault tailored to a `76.4 × 53.1 × 4.5 mm` steel monitor arm plate, and twin wooden dowel joinery (`Ø6 × 50 mm` base + `Ø6 × 30 mm` upper seams) |
 | **Gen 1 — [`vanity_mount/`](vanity_mount/README.md)** | 3M tape side-mounted to left vanity apron | `4 → 7` slots | Wide `176 × 72 mm` 3M VHB backplate + lower-rail standoff pad, `25°` tilted horseshoe cradles, and downward puzzle-dovetail + locking-pin extension |
 
 ---

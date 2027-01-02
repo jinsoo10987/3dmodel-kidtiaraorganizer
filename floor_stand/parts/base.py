@@ -3,7 +3,7 @@
 Print orientation for both parts:
 - Flat on Z = 0 (`bb.zmin == 0.0`) with zero floating regions and <= 45 deg overhangs.
 - `scalloped_base` prints upright on a continuous solid 4.0 mm bottom floor enclosing the
-  Ø137 x 18.2 mm ballast vault + custom 83 x 58.2 mm monitor-arm shield cradle; `weight_cover`
+  Ø137 x 18.2 mm ballast vault + custom 79.4 x 56.1 mm monitor-arm shield cradle; `weight_cover`
   twist-locks flush at Z = 26.0 mm under 45-deg bayonet lugs to form the smooth tray floor.
 """
 
@@ -132,7 +132,7 @@ def make_scalloped_base(**overrides) -> cq.Workplane:
 
     dowel_dia = overrides.get("dowel_dia", params.DOWEL_DIA)
     dowel_clr = overrides.get("dowel_clr", params.DOWEL_CLEARANCE)
-    dowel_depth = overrides.get("dowel_depth", params.DOWEL_HOLE_DEPTH)
+    dowel_depth = overrides.get("dowel_depth", params.DOWEL_BASE_HOLE_DEPTH)
     dowel_span = overrides.get("dowel_span", params.DOWEL_PAIR_SPAN_X)
 
     # 1. Outer 12-lobe flower-scalloped solid body
@@ -217,7 +217,7 @@ def make_scalloped_base(**overrides) -> cq.Workplane:
         )
         base = base.union(g_front)
 
-    # 4. Cut twin vertical blind dowel sockets in pedestal top (Z = 38..58 mm) + 45-deg entry chamfer
+    # 4. Cut twin vertical blind dowel sockets in pedestal top (Z = 32..58 mm) + 45-deg entry chamfer
     bore_r = 0.5 * (dowel_dia + dowel_clr)
     chamf = params.DOWEL_CHAMFER
     for dx in (-0.5 * dowel_span, 0.5 * dowel_span):
@@ -271,8 +271,8 @@ def make_scalloped_base(**overrides) -> cq.Workplane:
     base = base.cut(vault_cyl).cut(upper_open).cut(lug_groove).cut(lug_cone).cut(drop_sectors)
 
     # 6. Union custom anti-rattle monitor-arm shield cradle + tapered center locating pin on Z=4 floor
-    inner_w = params.MONITOR_PLATE_W + 2.0 * params.MONITOR_NEST_CLEARANCE  # 83.0 mm
-    inner_d = params.MONITOR_PLATE_D + 2.0 * params.MONITOR_NEST_CLEARANCE  # 58.2 mm
+    inner_w = params.MONITOR_PLATE_W + 2.0 * params.MONITOR_NEST_CLEARANCE  # 79.39 mm
+    inner_d = params.MONITOR_PLATE_D + 2.0 * params.MONITOR_NEST_CLEARANCE  # 56.13 mm
     rim_w = params.MONITOR_NEST_RIM_WALL
     rim_nest_h = params.MONITOR_NEST_RIM_H
 

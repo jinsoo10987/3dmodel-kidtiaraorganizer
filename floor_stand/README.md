@@ -1,13 +1,13 @@
 # Gen 2 — Self-Standing Expandable Kids' Tiara Organizer (`4 → 6 → 8` Slots)
 
-Parametric **CadQuery** 3D-printable floor-standing tiara organizer inspired by **Concept C**, printed in **Bambu Lab PLA Basic Pink (`#F4A6B8`)** on a **Bambu Lab H2D** (`0.4 mm` nozzle) with **zero supports**, and designed to reuse your **7 fluted wooden furniture dowels** and **steel monitor-arm grommet plate**.
+Parametric **CadQuery** 3D-printable floor-standing tiara organizer inspired by **Concept C**, printed in **Bambu Lab PLA Basic Pink (`#F4A6B8`)** on a **Bambu Lab H2D** (`0.4 mm` nozzle) with **zero supports**, and designed to reuse your **calipered `Ø6 mm` fluted wooden furniture dowels (`50 mm` base + `30 mm` upper seams)** and **steel monitor-arm grommet plate**.
 
 ## Features
 
 - **Modular `4 → 6 → 8` Slot Expansion (Wooden Dowel Joinery):** Print the `4`-slot starter stand (`~394 mm` tall) first, then stack `2`-slot middle extension segments (`spine_ext_2`) anytime to grow to `6` slots (`~514 mm`, right alongside the `540 mm` vanity tabletop) or `8` slots (`~634 mm`) with an unbroken `60.0 mm` vertical slot pitch and flush outer seams.
-- **Detachable Crown-with-Heart-Cutout Top Finial (`crown_finial`):** Five-point rounded princess crown with child-safe `Ø11 mm` pearl tips and a center heart through-cutout that plugs onto the top twin wooden dowels of any spine height.
+- **Detachable Crown-with-Heart-Cutout Top Finial (`crown_finial`):** Five-point rounded princess crown with child-safe `Ø11 mm` pearl tips and a center heart through-cutout that plugs snugly onto the top twin wooden dowels of any spine height.
 - **Low-Filament Twin-Prong Open Fork Cradles (`tiara_fork_cradle`):** Open dual-arm curved fork holders cut cradle filament usage by **`~56.6%`** compared to Gen 1's solid horseshoe plates (`23.1 cm³` vs `53.2 cm³`) while keeping front crests (`up to 115 mm`) completely unobstructed.
-- **Scalloped Catch-All Floor Base + Sealed Monitor-Plate Ballast Vault (`scalloped_base` + `weight_cover`):** `240 × 264 mm` 12-petal scalloped hair-clip/jewelry tray base on a solid `4.0 mm` floor enclosing a `Ø137 × 18.2 mm` internal weight vault with a custom **`83.0 × 58.2 mm` anti-rattle shield cradle + tapered center pin** sized to your `80.0 × 55.2 mm` steel monitor arm plate (with extra room around/above it for spare washers or coins), sealed flush by a quarter-turn twist-lock sub-floor cover.
+- **Scalloped Catch-All Floor Base + Sealed Monitor-Plate Ballast Vault (`scalloped_base` + `weight_cover`):** `240 × 264 mm` 12-petal scalloped hair-clip/jewelry tray base on a solid `4.0 mm` floor enclosing a `Ø137 × 18.2 mm` internal weight vault with a custom **`79.4 × 56.1 mm` anti-rattle shield cradle + tapered center pin** sized to your calipered `76.39 × 53.13 × 4.52 mm` steel monitor arm plate (`~107 g`, with extra room around/above it for spare washers or coins), sealed flush by a quarter-turn twist-lock sub-floor cover.
 - **100% Support-Free FDM Geometry:** Every part prints flat on `Z = 0` with `≤ 45°` overhangs (`270°` teardrop horizontal dowel bores, `25°` angle-compensated cradle dovetails yielding exact `45°` spine slots, and `45°` bayonet lid lugs).
 
 ---
@@ -28,19 +28,21 @@ Parametric **CadQuery** 3D-printable floor-standing tiara organizer inspired by 
 
 ### Reused Hardware
 
-- **Fluted Wooden Furniture Dowels** (`~1.25"–1.50"` / `32–38 mm` long, estimated `Ø8.0 × 35.0 mm` in `params.py`):
-  - **4-slot starter:** `4` dowels (`2` base + `2` crown)
-  - **6-slot stand:** `6` dowels (`2` base + `2` extension + `2` crown — leaves `1` spare dowel out of `7` for the test coupon!)
-  - **8-slot stand:** `8` dowels (`4` seams × `2`; or `7` dowels using `1` dowel in the lightweight top finial)
-- **Steel Monitor-Arm Grommet Plate** (`80.0 × 55.2 mm` measured, clears up to `18.0 mm` stamped height) — plus optional spare washers, bolts, or coins in the surrounding `Ø137 × 18.2 mm` vault space.
+- **Fluted Wooden Furniture Dowels (calipered `2027-01-02`, `Ø6.0 mm`):**
+  - **Base-to-spine joint (`26.0 mm` blind pockets per side):** `2× Ø6.0 × 50.0 mm` (`49.96 × 5.95 mm` calipered) for maximum bending stiffness at the base pedestal.
+  - **Upper spine / extension / crown finial joints (`16.0 mm` blind pockets per side, `9` on hand):** `Ø6.0 × 30.0 mm` (`30.01 × 5.99 mm` calipered):
+    - **4-slot starter:** `2` × `50 mm` (base) + `2` × `30 mm` (crown)
+    - **6-slot stand:** `2` × `50 mm` (base) + `4` × `30 mm` (`2` extension + `2` crown)
+    - **8-slot stand:** `2` × `50 mm` (base) + `6` × `30 mm` (`4` extensions + `2` crown — leaves `3` spare `30 mm` dowels!)
+- **Steel Monitor-Arm Grommet Plate** (`76.39 × 53.13 × 4.52 mm` calipered, `~107 g`) — nests inside the `79.4 × 56.1 mm` shield cradle with `~13.7 mm` of vertical headroom left inside the `Ø137 × 18.2 mm` vault for optional spare washers, bolts, or coins.
 
 ---
 
-## Updating Exact Dowel Measurements Later
+## Fine-Tuning Dowel Fit with the Test Coupon
 
-`DOWEL_DIA` and `DOWEL_LEN` in [params.py](file:///Users/jinsoo/Repos/3dmodel-kidtiaraorganizer/floor_stand/params.py) are tagged `# UNVERIFIED`. Once you caliper your dowels:
+All dowel and steel-plate dimensions in [params.py](file:///Users/jinsoo/Repos/3dmodel-kidtiaraorganizer/floor_stand/params.py) are caliper-verified (`2027-01-02`) with a snug nominal `DOWEL_CLEARANCE = 0.20 mm` (`6.20 mm` bore) across base, spine, extensions, and crown finial. If you want to dial the press-fit tighter or looser after testing your `50 mm` and `30 mm` dowels in `coupon_block` (`+0.05 / +0.20 / +0.35 mm` horizontal teardrop holes + `+0.20 mm` vertical round hole):
 
-1. Update `DOWEL_DIA` (and `DOWEL_LEN` / `DOWEL_CLEARANCE` after testing `coupon_block`) in `floor_stand/params.py`.
+1. Adjust `DOWEL_CLEARANCE` in `floor_stand/params.py`.
 2. Re-run tests and re-export every part and H2D plate in one command:
    ```bash
    .venv/bin/python -m unittest discover -s floor_stand/tests -v && .venv/bin/python floor_stand/export.py
@@ -62,10 +64,10 @@ Parametric **CadQuery** 3D-printable floor-standing tiara organizer inspired by 
 ## Assembly & Expansion
 
 1. **Test fit (`coupon_block` + `coupon_tongue`):** Slide `coupon_tongue` into the stopped `20°` slot and test one wooden dowel in the three horizontal teardrop test holes (`+0.05` press, `+0.20` nominal, `+0.35` slip) and the top vertical round hole.
-2. **Load ballast weight:** Drop your `80 × 55 mm` steel monitor arm plate (face-up or face-down) onto the center locating pin inside the shield cradle on `scalloped_base` (optionally add extra coins/washers around it). Drop `weight_cover` into the 3 wide bayonet notches and twist `60°` until flush at `Z = 26 mm`.
-3. **Assemble starter tower:** Push `2` wooden dowels into the top of `scalloped_base`'s rear pedestal, seat `spine_lower_4` flush over them, insert `2` dowels into the top of `spine_lower_4`, and press `crown_finial` flush on top.
+2. **Load ballast weight:** Drop your `76.4 × 53.1 × 4.5 mm` steel monitor arm plate (face-up or face-down) onto the center locating pin inside the shield cradle on `scalloped_base` (optionally add extra coins/washers around or above it). Drop `weight_cover` into the 3 wide bayonet notches and twist `60°` until flush at `Z = 26 mm`.
+3. **Assemble starter tower:** Push `2` **`Ø6 × 50 mm`** wooden dowels into the `26 mm`-deep vertical sockets in `scalloped_base`'s rear pedestal, seat `spine_lower_4` flush over them, insert `2` **`Ø6 × 30 mm`** dowels into the `16 mm`-deep top bores of `spine_lower_4`, and press `crown_finial` flush on top.
 4. **Install fork cradles:** Slide each `tiara_fork_cradle` horizontally from the right (`+X`) side of the spine until it seats flush against the internal stop wall (centered symmetrically at `X = 0`).
-5. **Expand (`4 → 6 → 8` slots):** Lift `crown_finial` off the top dowels, drop `spine_ext_2` onto the dowels, add `2` dowels into its top face, re-seat `crown_finial`, and slide in `2` more cradles.
+5. **Expand (`4 → 6 → 8` slots):** Lift `crown_finial` off the top `30 mm` dowels, drop `spine_ext_2` onto the dowels, add `2` **`Ø6 × 30 mm`** dowels into its top face, re-seat `crown_finial`, and slide in `2` more cradles.
 
 ---
 

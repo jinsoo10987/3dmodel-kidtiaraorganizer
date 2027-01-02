@@ -6,8 +6,9 @@ World coordinate frame:
 - Y: Front-to-back (`-Y` = FRONT toward child; `+Y` = REAR toward spine/wall).
 
 Supports modular `4`, `6` (default), and `8` slot builds (`ext_count = 0, 1, 2`)
-joined with twin internal fluted wooden furniture dowels and weighted by the
-measured 80.0 x 55.2 mm steel monitor-arm grommet plate nested inside the base vault.
+joined with twin internal fluted wooden furniture dowels (`Ø6.0 x 50.0 mm` at the
+base joint and `Ø6.0 x 30.0 mm` at upper seams) and weighted by the calipered
+`76.39 x 53.13 x 4.52 mm` steel monitor-arm grommet plate nested inside the base vault.
 """
 
 from __future__ import annotations
@@ -77,16 +78,16 @@ def make_dowel_reference(
 
 
 def make_monitor_plate_reference(
-    thick: float = params.MONITOR_PLATE_THICK_EST,
+    thick: float = params.MONITOR_PLATE_THICK,
 ) -> cq.Workplane:
-    """Build a non-exported reference solid of the measured 80.0 x 55.2 mm steel monitor plate."""
+    """Build a non-exported reference solid of the calipered 76.39 x 53.13 x 4.52 mm steel monitor plate."""
     plate = make_shield_prism(
         params.MONITOR_PLATE_W,
         params.MONITOR_PLATE_D,
         thick,
         corner_r=5.0,
     )
-    # Center square carriage-bolt hole (+2.5 mm toward wide top arch)
+    # Center square carriage-bolt hole (+1.9 mm toward wide top arch)
     sq_cut = (
         cq.Workplane("XY")
         .rect(params.MONITOR_PLATE_SQ_HOLE, params.MONITOR_PLATE_SQ_HOLE)
@@ -95,16 +96,16 @@ def make_monitor_plate_reference(
     )
     plate = plate.cut(sq_cut)
 
-    # Three Ø8.5 mm outer mounting holes (measured from mat ruler)
+    # Three Ø8.2 mm outer mounting holes (scaled to calipered 76.39 x 53.13 mm footprint)
     hd = 0.5 * params.MONITOR_PLATE_D
     for hx, hy in (
-        (-28.4, hd - 13.7),
-        (28.4, hd - 13.7),
-        (0.0, hd - 47.5),
+        (-27.1, hd - 13.2),
+        (27.1, hd - 13.2),
+        (0.0, hd - 45.7),
     ):
         hcut = (
             cq.Workplane("XY")
-            .circle(4.25)
+            .circle(4.1)
             .extrude(thick + 2.0)
             .translate((hx, hy, -1.0))
         )
@@ -239,9 +240,11 @@ def make_assembly(
     # 4. Non-exported hardware references (steel monitor arm plate + twin wooden dowels)
     if include_hardware:
         parts["monitor_plate_ref"] = make_monitor_plate_reference()
-        dowel_proto = make_dowel_reference()
+        base_dowel_proto = make_dowel_reference(dowel_len=params.DOWEL_BASE_LEN)
+        upper_dowel_proto = make_dowel_reference(dowel_len=params.DOWEL_LEN)
         d_idx = 1
-        for seam_z in seams:
+        for seam_idx, seam_z in enumerate(seams):
+            dowel_proto = base_dowel_proto if seam_idx == 0 else upper_dowel_proto
             for dx in (-0.5 * params.DOWEL_PAIR_SPAN_X, 0.5 * params.DOWEL_PAIR_SPAN_X):
                 parts[f"wood_dowel_{d_idx}"] = dowel_proto.translate(
                     (dx, params.SPINE_CENTER_Y, seam_z)

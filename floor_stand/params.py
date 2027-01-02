@@ -51,29 +51,31 @@ BED_CHAMFER = 0.8                # 45-deg bottom bed chamfer against elephant's 
 CHILD_EDGE_FILLET = 4.0          # smooth rounded exposed edges
 
 # ---------------------------------------------------------------------------
-# Fluted Wooden Furniture Dowel Joinery (update when calipered)
+# Fluted Wooden Furniture Dowel Joinery (calipered 2027-01-02)
 # ---------------------------------------------------------------------------
-DOWEL_DIA = 8.0                  # UNVERIFIED (~8.0 mm / 5/16" fluted furniture dowel)
-DOWEL_LEN = 35.0                 # UNVERIFIED (~35.0 mm / 1.38", within 1.25"-1.50" range)
-DOWEL_CLEARANCE = 0.20           # snug hand-press fit on fluted wood ribs (8.20 mm bore)
-DOWEL_HOLE_DEPTH = 20.0          # 40.0 mm combined depth per seam (clears up to 1.50"/38.1 mm)
+DOWEL_DIA = 6.0                  # measured 2027-01-02 (calipered 5.95-5.99 mm fluted furniture dowels)
+DOWEL_BASE_LEN = 50.0            # measured 2027-01-02 (calipered 49.96 mm; 2x at base <-> spine_lower_4)
+DOWEL_LEN = 30.0                 # measured 2027-01-02 (calipered 30.01 mm; 9 on hand for upper seams)
+DOWEL_CLEARANCE = 0.20           # snug hand-press fit on fluted wood ribs (6.20 mm bore)
+DOWEL_BASE_HOLE_DEPTH = 26.0     # 52.0 mm combined depth at base seam (25 mm/side + 1 mm relief)
+DOWEL_HOLE_DEPTH = 16.0          # 32.0 mm combined depth at upper seams (15 mm/side + 1 mm relief)
 DOWEL_PAIR_SPAN_X = 28.0         # twin dowels at X = -14.0 and +14.0 mm inside 52x18 mm spine
 DOWEL_CHAMFER = 0.9              # 45-deg entry lead-in chamfer on vertical base sockets
 
 # ---------------------------------------------------------------------------
-# Measured Monitor-Arm Steel Grommet Plate (from 25-35 cm silicone mat ruler)
+# Measured Monitor-Arm Steel Grommet Plate (calipered 2027-01-02)
 # ---------------------------------------------------------------------------
-MONITOR_PLATE_W = 80.0           # measured 2027-01-02 (27.0-35.0 cm on mat ruler)
-MONITOR_PLATE_D = 55.2           # measured 2027-01-02
-MONITOR_PLATE_THICK_EST = 6.0    # UNVERIFIED stamped height (vault clears up to 18.0 mm)
-MONITOR_PLATE_SQ_HOLE = 6.2      # measured 2027-01-02 (~6.2 mm center square carriage hole)
-MONITOR_PLATE_SQ_OFFSET_Y = 2.5  # measured 2027-01-02 (+2.5 mm toward wide top edge)
-MONITOR_NEST_CLEARANCE = 1.5     # per-side anti-rattle drop-in clearance (83.0 x 58.2 mm pocket)
+MONITOR_PLATE_W = 76.39          # measured 2027-01-02 (calipered width)
+MONITOR_PLATE_D = 53.13          # measured 2027-01-02 (calipered front-to-back depth)
+MONITOR_PLATE_THICK = 4.52       # measured 2027-01-02 (calipered solid steel thickness; ~107 g)
+MONITOR_PLATE_SQ_HOLE = 6.15     # measured 2027-01-02 (~6.15 mm center square carriage hole)
+MONITOR_PLATE_SQ_OFFSET_Y = 1.9  # measured 2027-01-02 (+1.9 mm toward wide top edge)
+MONITOR_NEST_CLEARANCE = 1.5     # per-side anti-rattle drop-in clearance (79.39 x 56.13 mm pocket)
 MONITOR_NEST_RIM_H = 6.0         # retaining shield rib height on Z=4.0 vault floor
 MONITOR_NEST_RIM_WALL = 2.8      # retaining shield wall thickness
-MONITOR_NEST_PIN_BASE_DIA = 4.8  # tapered center pin base diameter (< 6.2 mm square hole)
-MONITOR_NEST_PIN_TOP_DIA = 4.0   # tapered center pin tip diameter
-MONITOR_NEST_PIN_H = 9.0         # center pin height above vault floor (Z = 4..13 mm)
+MONITOR_NEST_PIN_BASE_DIA = 4.6  # tapered center pin base diameter (< 6.15 mm square hole)
+MONITOR_NEST_PIN_TOP_DIA = 3.8   # tapered center pin tip diameter
+MONITOR_NEST_PIN_H = 8.0         # center pin height above vault floor (Z = 4..12 mm)
 
 # ---------------------------------------------------------------------------
 # Flower-Scalloped Catch-All Base & Sealed Twist-Lock Ballast Vault
@@ -96,7 +98,7 @@ WEIGHT_COVER_EAR_BASE_H = 1.10   # vertical ear skirt Z_cover = 0 .. 1.10 mm
 BASE_TRAY_FLOOR_Z = 26.0         # smooth catch-all jewelry/hair-clip floor
 BASE_RIM_H = 32.0                # 6.0 mm deep catch-all dish rim
 BASE_RIM_WALL = 7.0              # outer scalloped rim wall thickness
-BASE_PEDESTAL_TOP_Z = 58.0       # flush butt seam with spine_lower_4 (dowel bores Z=38..58)
+BASE_PEDESTAL_TOP_Z = 58.0       # flush butt seam with spine_lower_4 (dowel bores Z=32..58)
 
 # ---------------------------------------------------------------------------
 # Modular Spine Stack (4 -> 6 -> 8 slots via stackable 2-slot extensions)

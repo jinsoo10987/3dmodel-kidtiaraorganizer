@@ -110,7 +110,7 @@ def make_crown_finial(**overrides) -> cq.Workplane:
         )
         crown = crown.cut(jewel)
 
-    # 5. Cut twin 20 mm horizontal teardrop dowel bores into bottom butt face (Y=0)
+    # 5. Cut twin 16 mm horizontal teardrop dowel bores into bottom butt face (Y=0)
     for dx in (-0.5 * dowel_span, 0.5 * dowel_span):
         crown = cut_horizontal_teardrop_dowel(
             crown,

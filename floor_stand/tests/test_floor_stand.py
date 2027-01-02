@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 import unittest
 import cadquery as cq
+from OCP.BRepExtrema import BRepExtrema_DistShapeShape
 
 _DIR = Path(__file__).resolve().parents[1]
 if str(_DIR) not in sys.path:
@@ -25,6 +26,11 @@ from assembly import (
 )
 from parts.cradle import make_tiara_fork_cradle
 from parts.finial import make_crown_finial
+from parts.spine import (
+    _rounded_spine_blank,
+    cut_front_cradle_slot,
+    cut_horizontal_teardrop_dowel,
+)
 
 
 def _intersection_volume(a: cq.Workplane, b: cq.Workplane) -> float:
@@ -79,7 +85,7 @@ class TestFloorStand(unittest.TestCase):
                 )
 
     def test_monitor_plate_nest_and_flush_weight_cover(self) -> None:
-        """Measured 80.0 x 55.2 mm monitor plate must nest rattle-free beneath flush weight_cover."""
+        """Calipered 76.39 x 53.13 x 4.52 mm monitor plate must nest rattle-free beneath flush weight_cover."""
         assy = make_assembly(ext_count=0, include_hardware=False)
         base = assy["scalloped_base"]
         cover = assy["weight_cover"]
@@ -111,22 +117,53 @@ class TestFloorStand(unittest.TestCase):
             "Monitor plate lacks positive Y anti-rattle capture",
         )
 
-    def test_wooden_dowel_joints_clear_up_to_38mm(self) -> None:
-        """Full 1.50-inch (38.1 mm) Ø8.0 mm wooden dowels must seat cleanly at every seam in 8-slot build."""
+    def test_wooden_dowel_joints_base_50mm_and_upper_30mm(self) -> None:
+        """Ø6.0 x 50 mm base dowels and Ø6.0 x 30 mm upper dowels must seat cleanly with >= 3.2 mm slot wall."""
         assy = make_assembly(ext_count=2, include_hardware=False)
-        max_dowel = make_dowel_reference(dowel_dia=params.DOWEL_DIA, dowel_len=38.1)
+        base_dowel = make_dowel_reference(
+            dowel_dia=params.DOWEL_DIA, dowel_len=params.DOWEL_BASE_LEN + 1.0
+        )
+        upper_dowel = make_dowel_reference(
+            dowel_dia=params.DOWEL_DIA, dowel_len=params.DOWEL_LEN + 1.0
+        )
         seams = seam_z_positions(ext_count=2)
 
-        for seam_z in seams:
+        for seam_idx, seam_z in enumerate(seams):
+            proto = base_dowel if seam_idx == 0 else upper_dowel
+            dlen = params.DOWEL_BASE_LEN + 1.0 if seam_idx == 0 else params.DOWEL_LEN + 1.0
             for dx in (-0.5 * params.DOWEL_PAIR_SPAN_X, 0.5 * params.DOWEL_PAIR_SPAN_X):
-                dowel = max_dowel.translate((dx, params.SPINE_CENTER_Y, seam_z))
+                dowel = proto.translate((dx, params.SPINE_CENTER_Y, seam_z))
                 for p_name, p_wp in assy.items():
                     vol = _intersection_volume(dowel, p_wp)
                     self.assertLess(
                         vol,
                         1e-3,
-                        f"38.1 mm dowel at (x={dx}, z={seam_z}) collides with {p_name} (vol={vol:.2f})",
+                        f"{dlen:.1f} mm dowel at (x={dx}, z={seam_z}) collides with {p_name} (vol={vol:.2f})",
                     )
+
+        # Verify >= 3.2 mm solid PLA wall in spine_ext_2 between upper 16 mm bore and Y=90 tilted cradle slot
+        ext_len = params.EXT_SLOTS * params.SLOT_PITCH_Z
+        blank = _rounded_spine_blank(params.SPINE_W, ext_len, params.SPINE_THICK, params.SPINE_EDGE_R)
+        slot_removed = blank.cut(cut_front_cradle_slot(blank, slot_y_s=90.0))
+        bore_removed = blank.cut(
+            cut_horizontal_teardrop_dowel(
+                blank,
+                x0=0.5 * params.DOWEL_PAIR_SPAN_X,
+                y_start=ext_len - params.DOWEL_HOLE_DEPTH,
+                depth=params.DOWEL_HOLE_DEPTH + 1.0,
+                dowel_dia=params.DOWEL_DIA,
+                clr=params.DOWEL_CLEARANCE,
+                z0=0.5 * params.SPINE_THICK,
+            )
+        )
+        wall_dist = BRepExtrema_DistShapeShape(
+            slot_removed.val().wrapped, bore_removed.val().wrapped
+        ).Value()
+        self.assertGreaterEqual(
+            wall_dist,
+            3.2,
+            f"Upper spine bore-to-cradle-slot wall too thin: {wall_dist:.2f} mm (< 3.2 mm)",
+        )
 
     def test_modular_stack_clearances_4_6_8_slots(self) -> None:
         """4, 6, and 8 slot stacks must assemble cleanly with uniform 60 mm pitch and crown heart cutout."""
@@ -182,7 +219,7 @@ class TestFloorStand(unittest.TestCase):
                     f"Tiara in slot {idx} (crest={crest}) collides with {p_name} (vol={vol:.2f})",
                 )
 
-        # 5. Static tip-over stability of fully loaded 8-slot tower + 130 g steel monitor arm plate
+        # 5. Static tip-over stability of fully loaded 8-slot tower + 106 g steel monitor arm plate
         pla_eff_density = 0.45 * 1.24e-3  # g/mm^3 (~20% gyroid + 4 walls effective bulk density)
         total_m = 0.0
         mx, my, mz = 0.0, 0.0, 0.0
@@ -196,11 +233,11 @@ class TestFloorStand(unittest.TestCase):
             my += m * c.y
             mz += m * c.z
 
-        # Add 130 g steel monitor arm plate at (0, WEIGHT_POCKET_CENTER_Y, 7.0)
-        plate_m = 130.0
+        # Add 106 g steel monitor arm plate (calipered 76.39 x 53.13 x 4.52 mm) at vault floor
+        plate_m = 106.0
         total_m += plate_m
         my += plate_m * params.WEIGHT_POCKET_CENTER_Y
-        mz += plate_m * 7.0
+        mz += plate_m * (params.BASE_FLOOR_THICK + 0.5 * params.MONITOR_PLATE_THICK)
 
         # Add 8 kids' tiaras (40 g each) at each tiara envelope center of mass
         for idx, sz in enumerate(zs, start=1):

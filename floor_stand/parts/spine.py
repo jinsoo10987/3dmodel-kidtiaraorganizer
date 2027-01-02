@@ -117,6 +117,7 @@ def make_spine_lower(**overrides) -> cq.Workplane:
 
     dowel_dia = overrides.get("dowel_dia", params.DOWEL_DIA)
     dowel_clr = overrides.get("dowel_clr", params.DOWEL_CLEARANCE)
+    base_dowel_depth = overrides.get("base_dowel_depth", params.DOWEL_BASE_HOLE_DEPTH)
     dowel_depth = overrides.get("dowel_depth", params.DOWEL_HOLE_DEPTH)
     dowel_span = overrides.get("dowel_span", params.DOWEL_PAIR_SPAN_X)
 
@@ -128,11 +129,17 @@ def make_spine_lower(**overrides) -> cq.Workplane:
         spine = cut_front_cradle_slot(spine, slot_y_s=sy, spine_w=spine_w, spine_thick=spine_thick)
 
     for dx in (-0.5 * dowel_span, 0.5 * dowel_span):
-        # Bottom dowel bores (Y in [-1.0, dowel_depth])
+        # Bottom dowel bores (Y in [-1.0, base_dowel_depth], 26 mm for 50 mm base dowels)
         spine = cut_horizontal_teardrop_dowel(
-            spine, x0=dx, y_start=-1.0, depth=dowel_depth + 1.0, dowel_dia=dowel_dia, clr=dowel_clr, z0=0.5 * spine_thick
+            spine,
+            x0=dx,
+            y_start=-1.0,
+            depth=base_dowel_depth + 1.0,
+            dowel_dia=dowel_dia,
+            clr=dowel_clr,
+            z0=0.5 * spine_thick,
         )
-        # Top dowel bores (Y in [spine_len - dowel_depth, spine_len + 1.0])
+        # Top dowel bores (Y in [spine_len - dowel_depth, spine_len + 1.0], 16 mm for 30 mm upper dowels)
         spine = cut_horizontal_teardrop_dowel(
             spine,
             x0=dx,
