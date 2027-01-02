@@ -6,9 +6,12 @@ Technical rules, geometric constraints, and CadQuery conventions for AI agents w
 
 ## 1. Project Scope
 
-Generate parametric **CadQuery** 3D-printable models (`.step`, `.stl`, `.3mf`) for a **kids' tiara organizer/holder** that mounts to the **side of a kids' vanity** and keeps tiaras **accessible from the front**.
+Generate parametric **CadQuery** 3D-printable models (`.step`, `.stl`, `.3mf`) for two generations of a **kids' tiara organizer/holder**:
 
-All geometry is generated **from code in `params.py` and `parts/`**. Never hand-edit files in `out/`; modify source parameters/builders and re-export via `export.py`.
+1. **`vanity_mount/` (Gen 1):** Side-mounted (`3M` VHB tape) modular `4 → 7` slot waterfall organizer attached to the left side of a kids' vanity.
+2. **`floor_stand/` (Gen 2, Active):** Self-standing floor modular `4 → 6 → 8` slot waterfall organizer featuring a detachable crown-with-heart-cutout finial, low-filament twin-prong open fork cradles, twin wooden furniture dowel joinery, and a scalloped catch-all tray base with a hidden twist-lock ballast vault sized for a spare steel monitor-arm grommet plate.
+
+All geometry is generated **from code in `<design>/params.py` and `<design>/parts/`**. Never hand-edit files in `out/`; modify source parameters/builders and re-export via `<design>/export.py`.
 
 ---
 
@@ -17,95 +20,82 @@ All geometry is generated **from code in `params.py` and `parts/`**. Never hand-
 - **Printer:** Bambu Lab H2D (`0.4 mm` nozzle)
   - Single-nozzle build volume: `325 × 320 × 325 mm`
   - Dual-nozzle envelope: `300 × 320 × 320 mm` (preferred conservative max envelope)
-- **Filament:** **Bambu Lab PLA Basic Pink** (single-color primary build to match the pink vanity; optional white/silver accent if dual-nozzle is used later)
+- **Filament:** **Bambu Lab PLA Basic Pink (`#F4A6B8`)**
 - **Slicer:** Bambu Studio (`.3mf` / `.stl` exports)
 - **OS & IDE:** macOS, Antigravity with the **OCP CAD Viewer** extension (`ocp_vscode`)
-- **Python environment:** Project-local `.venv` (Python `3.12`, `cadquery==2.8.0`, `ocp-vscode==4.4.0`, configured in `.vscode/settings.json`). Never use system `/usr/bin/python3`.
+- **Python environment:** Shared root `.venv` (Python `3.12`, `cadquery==2.8.0`, `ocp-vscode==4.4.0`, configured in `.vscode/settings.json`). Never use system `/usr/bin/python3`.
 
 ---
 
 ## 3. Physical & Design Constraints
 
-### Vanity & Mounting Context
-- **Vanity Model:** Member's Mark Children's Vanity Set with Light (Sam's Club item `#20217261555`)
-  - Listed overall dimensions: `26.57" L × 14.53" W × 39.45" H` (`~675 × 369 × 1002 mm`)
-- **Observed Vanity Geometry & Measured Left Side Envelope (from ID-1 card `85.60 × 53.98 mm` photos, 2026-12-30):**
-  - **Flush upper side box (no side overhang):** The tabletop slab (`~17–18 mm` thick) sits **flush** with the flat vertical side apron panel (`~76 mm` tall) across a shallow chamfered seam, giving a flat vertical mounting face **`~93–94 mm` tall × `~278–291 mm` deep** front-to-back.
-  - **Front drawer & leg clearance:** Front pull-out drawer opens straight forward; tapered front/rear corner legs sit beneath the upper box with **`~210–220 mm`** clear horizontal span between them and an inset lower rail (`~51 mm` tall, recessed `~25–30 mm` inward).
-  - **Vertical drop to carpet:** Tabletop-to-carpet height is **`~520–560 mm`** (`~425–465 mm` below the `~93–94 mm` upper side box; confirmed `2026-12-30`), so the downward extension supports `3` additional slots (`7` total, `58.6 mm` clear above `540 mm` carpet; an `8`-slot drop hits `-541.4 mm`).
-  - **Wall & room clearance:** Rear wall sits **`~68–75 mm`** behind the back edge of the vanity; the left side faces openly into the room.
-  - Upper tabletop holds a side drawer box with a round knob in front of the tri-fold lighted mirror wing.
-- **Mounting Requirements:**
-  - **Location:** **Left side panel** (as photographed), **horizontally centered ("in the middle")** within the `~210–220 mm` leg opening / `~278–291 mm` side depth, clear of the front drawer travel, tabletop surface, corner legs, and rear wall.
-  - **Access direction:** **Front-accessible** — a child sitting or standing at the front of the vanity must be able to slide or lift a tiara out toward the front and put it back easily with one hand.
-  - **Mounting method (3M strong double-sided tape):** Wide, flat, smooth backplate sized for **3M heavy-duty double-sided tape** (e.g., 3M VHB / strong mounting tape) on the `~76 mm` flat lower side apron (or full `~93–94 mm` flush side face), paired with an optional lower stand-off pad/brace resting against the inset lower rail (`~25–30 mm` setback) so downward `4 → 7` extensions resist pull-out leverage without peeling the tape.
+### Measured Tiara Envelope (from 7-tiara photo w/ ID-1 card `85.60 × 53.98 mm`, 2026-12-30)
+- Kids' costume/princess tiaras (thin wire/plastic headbands plus molded Frozen Elsa snowflake crown and pink-feather tiara) with curved U-shaped headband bases and ornate front crests.
+- **Outer headband width:** `124 – 140 mm` (most `~128 – 132 mm`; molded Elsa flange `~140 mm`)
+- **Back tip-to-tip opening:** `85 – 101 mm` (most `~85 – 88 mm`; Elsa `~101 mm`)
+- **Inner arch width:** `~118 – 126 mm`
+- **Front-to-back depth:** `123 – 166 mm` (standard `~123 – 130 mm`; forward-leaning crests up to `~143 – 166 mm`)
+- **Crest height:** `~67 – 85 mm` standard; up to `~100 – 115 mm` for the tall dual-heart-gem tiara
+- **Band profile:** `2–6 mm` thick × `4–12 mm` tall
 
-### Tiara Geometry & Storage Requirements
-- **Target capacity & layout:** **Single-column tilted "waterfall" stack, modular & expandable (`4` initial slots, expandable downward to `7` slots)** — start with a centered 4-slot primary mounting rail + 4 cradles, then extend downward via a `3`-slot extension segment (`spine_ext_3`) without unmounting the first segment.
-- **Observed Tiara Style & Measured Envelope (from 7-tiara photo w/ ID-1 card `85.60 × 53.98 mm`, 2026-12-30):**
-  - Kids' costume/princess tiaras (thin wire/plastic headbands plus molded Frozen Elsa snowflake crown and pink-feather tiara) with curved U-shaped headband bases, no long side combs visible, and ornate front crests.
-  - **Outer headband width (side-to-side):** `124 – 140 mm` (most `~128 – 132 mm`; molded Elsa flange `~140 mm`)
-  - **Back tip-to-tip opening:** `85 – 101 mm` (most `~85 – 88 mm`; Elsa `~101 mm`)
-  - **Inner arch width (widest span):** `~118 – 126 mm`
-  - **Front-to-back depth:** `123 – 166 mm` (standard `~123 – 130 mm`; forward-leaning crests up to `~143 – 166 mm`)
-  - **Crest height:** `~67 – 85 mm` measured on Elsa/standard tiaras (up to `~100 – 115 mm` for the tall dual-heart-gem tiara; confirmed `2026-12-30` that no tiaras exceed `140 mm` width or `~115 mm` height)
-  - **Band profile:** Thin metal/plastic bands (`~2–4 mm` thick × `~4–7 mm` tall); molded Elsa band (`~4–6 mm` thick × `~8–12 mm` tall); pink feather trim (`~25–30 mm` front flare)
-- **Functional Guidelines:**
-  - Support the tiara evenly along its curved band/arms (or inner arch) rather than hanging by fragile decorative peaks.
-  - Include a `25°` forward-downward waterfall tilt paired with a `9.0 mm` rounded front retention lip so tiaras stay seated when the front drawer opens/closes, tall crests lean forward clear of the cradle above, and one-handed front removal stays effortless.
-  - Leave enough vertical/horizontal spacing between slots (if multi-tiara) so tall front crests do not collide or snag gems.
+### Vanity Context (Member's Mark Children's Vanity Set `#20217261555`)
+- Listed dimensions: `26.57" L × 14.53" W × 39.45" H` (`~675 × 369 × 1002 mm`)
+- Left side upper flush box: `~93–94 mm` tall (`~17.5 mm` tabletop + `~76 mm` flat apron) × `~284 mm` deep; `~215 mm` clear span between legs; inset lower rail (`~51 mm` tall, recessed `~27 mm`); tabletop-to-carpet drop `~540 mm` (`~520–560 mm`).
+
+### Gen 2 Reused Hardware (`floor_stand/`)
+- **Steel monitor-arm grommet plate (measured 2027-01-02 from `25–35 cm` silicone mat ruler):** `80.0 × 55.2 mm` tapered shield footprint, `~6.2 mm` center square carriage-bolt hole (`+2.5 mm` toward wide top edge), three `Ø8.5 mm` countersunk outer holes. Nested rattle-free on the solid `4.0 mm` floor of the `Ø137.0 × 18.2 mm` twist-lock ballast vault beneath `weight_cover`.
+- **7 fluted wooden furniture dowels (`DOWEL_DIA = 8.0`, `DOWEL_LEN = 35.0` `# UNVERIFIED`):** Twin dowels (`X = ±14.0 mm`, `20.0 mm`-deep blind pockets per side = `40.0 mm` combined depth clearing `1.25"–1.50"` dowels) join `scalloped_base`, `spine_lower_4`, stackable `spine_ext_2` segments, and `crown_finial`.
 
 ### Design-for-FDM & PLA Rules
-- **Print orientation:** Z-up, sitting continuously flat on `Z = 0` (`bb.zmin == 0.0 ± 1e-3`, zero floating regions/cantilevers) with `≤ 45°` overhangs (use `45°` self-supporting pentagon/teardrop horizontal holes, `45°` conical blind-pocket roofs, and `0.8 mm × 45°` bed chamfers instead of bottom fillets).
-- **Modular / split-part architecture:** Use a full-thickness (`15 mm`) **modular mounting spine** (`4` slots on `spine_base` ≤ `300 mm`, extended downward via `spine_ext_3` using a `30°` `X-Y` puzzle-dovetail + tool-free horizontal `45°` pentagon `lock_pin`) and **slide-on half-dovetail tiara cradles** (`0°` flat bed bottom + `45°` upper flank) so every part prints flat without supports, tolerances can be tuned independently, and the user can print **4 slots first** and later expand to **7 slots** without removing the mounted base rail.
-- **PLA strength & creep:** Avoid thin cantilevered snap tabs under sustained load. Use `≥ 2.8–3.2 mm` wall/rib thickness on load-bearing brackets and generous fillets/gussets at inside corners.
-- **Clearances & tolerances:**
-  - Sliding / dovetail interlocking joints: `0.25 mm` nominal clearance per mating face (`0.20–0.30 mm` range)
-  - Loose slip / drop-in fits: `0.40 mm` clearance
-  - Include **test-fit coupon parts** (`parts/test_fit_coupon.py`: `coupon_block` + `coupon_tongue`) for joint verification before full prints.
-- **Child-safe ergonomics:** Round exposed corners and edges (`4–8 mm` corner radii on plates/arms, `1.2 mm` fillets on the `3.8 mm` front lip). Avoid sharp points or pinch hazards.
+- **Print orientation:** Z-up, sitting continuously flat on `Z = 0` (`bb.zmin == 0.0 ± 1e-3`, zero floating regions) with `≤ 45°` overhangs (use `270°` circular + `45°` teardrop horizontal dowel bores, `45°` bayonet cones, angle-compensated `α + θ = 45°` dovetail slots, and `0.8 mm × 45°` bed chamfers instead of bottom fillets).
+- **PLA strength & child safety:** `≥ 2.8–3.2 mm` load-bearing walls/ribs, generous fillets/gussets, rounded exposed corners and crown pearl tips (`R = 4–6 mm`).
+- **Tolerances:** Sliding dovetails `0.25 mm` per mating face; fluted wooden dowel bores `0.20 mm` nominal (`coupon_block` provides `+0.05 / +0.20 / +0.35 mm` test holes).
 
 ---
 
 ## 4. Repository Layout & Coding Conventions
 
-Target repository structure (mirroring the `3dmodel-slidercamerarail` CadQuery workflow):
-
 ```
-README.md              # User-facing overview, BOM, printing & assembly guide
-AGENTS.md              # Agent rules, CAD constraints & conventions (this file)
-params.py              # Single source of truth for dimensions, tolerances & clearances (mm)
-parts/                 # Printable part builders exposing make_<part>(**overrides) -> cq.Workplane
-  __init__.py
-  spine.py             # `make_spine_base`, `make_spine_ext`, `make_lock_pin`, `make_standoff_pad`
-  tiara_cradle.py      # `make_tiara_cradle` open-center horseshoe cradle
-  test_fit_coupon.py   # `make_coupon_block` + `make_coupon_tongue` calibration parts
-assembly.py            # `make_assembly()`, live `ocp_vscode` preview
-pack_plates.py         # 2D MaxRects H2D plate packer & Bambu Studio multi-plate `.3mf` writer
-export.py              # Validates & exports STEP / STL / 3MF + packed plates into `out/`
-tests/
-  test_tiara_organizer.py # B-rep, H2D bed-fit, zero-floating-region, crest & vanity clearances
-  test_plate_packing.py   # Packed .3mf XML, watertightness, Z=0 & non-overlap checks
-out/                   # Generated `step/`, `stl/`, `3mf/`, and `plates/` files (git-ignored)
+README.md                        # Top-level index comparing Gen 2 (floor_stand/) & Gen 1 (vanity_mount/)
+AGENTS.md                        # Shared agent rules, CAD constraints & conventions
+floor_stand/                     # Gen 2: Self-standing expandable floor stand (4 -> 6 -> 8 slots)
+  README.md
+  params.py                      # Single source of truth (mm), with `# measured` / `# UNVERIFIED` tags
+  parts/                         # base.py, spine.py, finial.py, cradle.py, test_fit_coupon.py
+  assembly.py                    # Rigid det=+1 assembly (4, 6, or 8 slots) + ocp_vscode preview
+  pack_plates.py                 # 2D MaxRects H2D plate packer & Bambu Studio multi-plate `.3mf`
+  export.py                      # Validates & exports STEP / STL / 3MF + plates into floor_stand/out/
+  tests/                         # test_floor_stand.py, test_plate_packing.py
+  out/                           # Generated deliverables (git-ignored)
+vanity_mount/                    # Gen 1: Vanity left-side 3M-tape mount (4 -> 7 slots)
+  README.md
+  params.py
+  parts/                         # spine.py, tiara_cradle.py, test_fit_coupon.py
+  assembly.py
+  pack_plates.py
+  export.py
+  tests/                         # test_tiara_organizer.py, test_plate_packing.py
+  out/                           # Generated deliverables (git-ignored)
 ```
 
 ### Coding Rules
-- **Units & provenance:** Millimetres (`mm`). Never hardcode magic dimensions in `parts/` — read from `params.py` or a named override. Tag any estimated values in `params.py` with `# UNVERIFIED` and replace with `# measured YYYY-MM-DD` once physically calipered.
+- **Units & provenance:** Millimetres (`mm`). Never hardcode magic dimensions in `parts/`; read from `params.py` or named overrides. Tag estimated values `# UNVERIFIED` and update to `# measured YYYY-MM-DD` once calipered.
 - **No import side effects:** Keep `show(...)` calls under `if __name__ == "__main__":`.
-- **Rigid assembly transforms only:** Keep `assembly.py` placement transforms as pure rigid rotations (`det = +1`) + translations.
-- **B-rep & bed-fit verification:** Every exported solid must be a single valid B-rep (`wp.val().isValid() and len(wp.solids().vals()) == 1`) sitting on `Z = 0` and fitting inside the Bambu Lab H2D envelope (`300 × 320 × 320 mm` conservative / `325 × 320 × 325 mm` single-nozzle).
+- **Rigid assembly transforms only:** Pure rigid rotations (`det = +1`) + translations.
+- **B-rep & bed-fit verification:** Every exported solid must be a single valid B-rep (`wp.val().isValid() and len(wp.solids().vals()) == 1`) sitting on `Z = 0` inside `300 × 320 × 320 mm` with `< 1.0 mm²` of `> 50°` overhang area.
 
 ---
 
 ## 5. Verification & Export Workflow
 
 ```bash
-# 1. Automated B-rep, H2D bed-fit, floating-region, clearance & plate-packing tests
-.venv/bin/python -m unittest discover -s tests -v
+# Gen 2 — Floor-Standing Expandable Stand
+.venv/bin/python -m unittest discover -s floor_stand/tests -v
+.venv/bin/python floor_stand/export.py
+.venv/bin/python floor_stand/assembly.py 6
 
-# 2. Validate and export STEP / STL / 3MF parts and H2D plates into out/
-.venv/bin/python export.py
-
-# 3. Live preview in Antigravity OCP CAD Viewer
-.venv/bin/python assembly.py
+# Gen 1 — Vanity Side-Mounted Organizer
+.venv/bin/python -m unittest discover -s vanity_mount/tests -v
+.venv/bin/python vanity_mount/export.py
+.venv/bin/python vanity_mount/assembly.py
 ```

@@ -6,10 +6,15 @@ from collections import Counter
 import itertools
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
+
+_DIR = Path(__file__).resolve().parents[1]
+if str(_DIR) not in sys.path:
+    sys.path.insert(0, str(_DIR))
 
 import params
 from export import PART_BUILDERS

@@ -3,8 +3,14 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
+import sys
 import unittest
 import cadquery as cq
+
+_DIR = Path(__file__).resolve().parents[1]
+if str(_DIR) not in sys.path:
+    sys.path.insert(0, str(_DIR))
 
 import params
 from export import PART_BUILDERS
